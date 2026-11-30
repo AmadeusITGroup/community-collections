@@ -8,6 +8,8 @@ function initTabs(){
       switchPage(this.getAttribute("data-page"));
     });
   });
+  var guideLink = document.getElementById("guide-link");
+  if(guideLink) guideLink.addEventListener("click", function(){ switchPage("guide"); });
 }
 
 function switchPage(page){
@@ -22,5 +24,6 @@ function switchPage(page){
   if(page === "progression")     renderProgressionPage();
   else if(page === "benchmark")  renderBenchmarkPage();
   else if(page === "review")     renderReviewPage();
+  else if(page === "guide")      renderGuidePage();
   window.scrollTo({top:0});
 }

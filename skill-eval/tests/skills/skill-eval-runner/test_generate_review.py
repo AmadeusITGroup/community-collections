@@ -410,6 +410,27 @@ class GenerateHtmlEscapingTests(unittest.TestCase):
         self.assertIn("\\u2029", html)
 
 
+class GuideTabTests(unittest.TestCase):
+    """The report ships a Guide tab for readers who are new to evals."""
+
+    def setUp(self) -> None:
+        self.html = gr.generate_html(_report_data_stub({"prompt": "p"}))
+
+    def test_report_has_a_guide_tab(self) -> None:
+        self.assertIn('data-page="guide">Guide</button>', self.html)
+
+    def test_top_bar_links_to_the_guide(self) -> None:
+        self.assertIn('id="guide-link"', self.html)
+        self.assertIn("New to evals? Read the guide", self.html)
+
+    def test_guide_renderer_is_bundled_and_routed(self) -> None:
+        self.assertIn("function renderGuidePage()", self.html)
+        self.assertIn('page === "guide"', self.html)
+
+    def test_guide_opens_directly_from_the_url_fragment(self) -> None:
+        self.assertIn('location.hash === "#guide"', self.html)
+
+
 class UsageSummaryTests(unittest.TestCase):
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()

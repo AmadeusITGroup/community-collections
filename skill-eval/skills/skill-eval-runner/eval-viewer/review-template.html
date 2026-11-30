@@ -14,11 +14,13 @@
   <span class="skill-name" id="skill-name"></span>
   <div class="iter-control" id="iter-control"></div>
   <div class="top-bar-right">
+    <button class="guide-link" id="guide-link" type="button">New to evals? Read the guide</button>
     <button class="theme-toggle" id="theme-toggle" title="Toggle theme">&#9789;</button>
   </div>
 </header>
 
 <nav class="page-tabs" id="page-tabs">
+  <button class="page-tab" data-page="guide">Guide</button>
   <button class="page-tab active" data-page="progression">Progression</button>
   <button class="page-tab" data-page="benchmark">Benchmark</button>
   <button class="page-tab" data-page="review">Review</button>
@@ -74,7 +76,7 @@ function init(){
   initScrollListeners();
   loadFeedback();
   buildIterTimeline();
-  switchPage("progression");
+  switchPage(location.hash === "#guide" ? "guide" : "progression");
 }
 
 if(document.readyState === "loading"){

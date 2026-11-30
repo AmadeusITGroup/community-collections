@@ -280,10 +280,11 @@ python skills/skill-eval-runner/eval-viewer/generate_review.py \
   --iteration {N}
 ```
 
-This opens a single unified report with 3 pages:
+This opens a single unified report with 4 pages:
 - **Progression** — pass rate trend chart, per-eval heatmap, token/time table across iterations
 - **Benchmark** — summary metrics, blind comparison stats, per-eval breakdown, structured analyzer insights
 - **Review** — eval-by-eval output viewer with prompt, grading, comparison, and feedback
+- **Guide** — plain-language help for readers new to evals: what an eval is, how skill-eval works, how to read each page, what the numbers mean, and a glossary (open it directly with `#guide`, or from the top-bar link)
 
 An iteration timeline in the top bar lets users navigate between iterations. Selecting an older iteration truncates the Progression view to that point in time and shows that iteration's Benchmark and Review data.
 

@@ -63,7 +63,7 @@ You will receive:
 - per-expectation pass/fail grading for the with-skill and without-skill variants
 - the skill's measured value (pass-rate delta) and blind A/B win counts
 - for iteration 2+, regression deltas versus the previous iteration
-- a `benchmark.json` / `benchmark.md` summary plus a unified HTML report with Progression, Benchmark, and Review pages
+- a `benchmark.json` / `benchmark.md` summary plus a unified HTML report with Progression, Benchmark, Review and Guide pages (the Guide explains evals and how to read the report, for readers new to them)
 - per-run token detail and model when the host reports them and attribution is complete; unavailable run tokens are shown as `N/A`, not zero
 - when a Copilot CLI final usage file is supplied after the CLI exits, sanitized session and agent usage can enrich the static report, with model details and labeled session-average fallbacks
 - optional legacy whole-session data under `run_summary.session_usage`, kept separate from per-eval totals
